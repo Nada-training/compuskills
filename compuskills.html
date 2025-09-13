@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compuskills</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <header class="bg-indigo-600 text-white shadow-lg p-6 mb-8">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <h1 class="flex items-center text-3xl sm:text-4xl font-bold">
+                <img src="compuskills.png" alt="Compuskills Logo" class="w-12 h-12 mr-3 rounded-full">
+                Compuskills
+            </h1>
+            <p id="user-id-display" class="bg-indigo-700 text-indigo-100 text-xs px-3 py-1 rounded-full font-mono shadow-inner hidden md:block"></p>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-center mb-6">Learn to Code with Our Tutorials</h2>
+        <div id="loading" class="text-center p-8">
+            <div class="spinner-border animate-spin inline-block w-8 h-8 border-4 rounded-full text-indigo-500" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2 text-gray-500">Loading tutorials...</p>
+        </div>
+
+        <div id="video-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
+            <!-- Video cards will be dynamically added here by JavaScript -->
+        </div>
+        
+        <!-- Gemini Code Explainer Section -->
+        <section class="bg-white p-6 sm:p-8 rounded-xl shadow-lg border-t-4 border-purple-500 max-w-2xl mx-auto my-12">
+            <h3 class="text-2xl font-semibold mb-4 text-center text-purple-700">✨ Gemini Code Explainer</h3>
+            <p class="text-gray-600 text-sm text-center mb-6">Paste your code below and get a step-by-step explanation from our AI tutor.</p>
+            <div class="space-y-4">
+                <div>
+                    <label for="code-input" class="block text-sm font-medium text-gray-700">Enter your code snippet:</label>
+                    <textarea id="code-input" rows="8" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-purple-500 focus:ring-purple-500 p-2 font-mono text-sm" placeholder="e.g., function add(a, b) { return a + b; }"></textarea>
+                </div>
+                <button id="explain-code-button" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition duration-150 ease-in-out">
+                    Explain Code
+                </button>
+            </div>
+            <div id="explanation-output" class="mt-6 p-4 rounded-md bg-gray-100 border border-gray-200 text-gray-800 hidden">
+                <h4 class="font-semibold text-lg mb-2">Explanation:</h4>
+                <p id="explanation-text" class="whitespace-pre-wrap"></p>
+            </div>
+            <div id="explanation-status" class="mt-4 text-sm text-center font-medium"></div>
+        </section>
+
+        <!-- Training Session Posters -->
+        <h2 class="text-2xl sm:text-3xl font-semibold text-center mt-12 mb-6">Our Training Sessions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-emerald-500">
+                <img src="https://placehold.co/800x450/10B981/FFFFFF?text=Artificial+Intelligence" alt="Artificial Intelligence Training" class="w-full h-auto object-cover">
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2 text-emerald-700">Artificial Intelligence</h3>
+                    <p class="text-gray-600">Explore the world of AI with our beginner-friendly workshops. Learn about machine learning, neural networks, and building smart applications.</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-sky-500">
+                <img src="https://placehold.co/800x450/06B6D4/FFFFFF?text=Game-Based+Learning" alt="Game-Based Learning Training" class="w-full h-auto object-cover">
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2 text-sky-700">Game-Based Learning</h3>
+                    <p class="text-gray-600">Turn learning into a fun adventure. Our courses use games to teach core programming concepts, problem-solving, and logic.</p>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border-t-4 border-rose-500">
+                <img src="https://placehold.co/800x450/F43F5E/FFFFFF?text=STEAM" alt="STEAM Education Training" class="w-full h-auto object-cover">
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2 text-rose-700">STEAM</h3>
+                    <p class="text-gray-600">Integrate Science, Technology, Engineering, Arts, and Mathematics through hands-on projects and creative challenges.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Login Section -->
+        <section id="admin-panel" class="bg-white p-6 sm:p-8 rounded-xl shadow-lg border-t-4 border-indigo-500 mt-8 max-w-md mx-auto">
+            <h3 class="text-2xl font-semibold mb-4 text-center">Admin Login</h3>
+            <p class="text-gray-600 text-sm text-center mb-6">You will be automatically logged in to add new content.</p>
+            <div id="add-tutorial-section" class="hidden">
+                <h3 class="text-2xl font-semibold mb-4 text-center">Add New Tutorial</h3>
+                <p class="text-gray-600 text-sm text-center mb-6">Easily add new YouTube videos to the website.</p>
+                <form id="add-video-form" class="space-y-4">
+                    <div>
+                        <label for="video-url" class="block text-sm font-medium text-gray-700">YouTube Video URL</label>
+                        <input type="url" id="video-url" name="video-url" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2">
+                    </div>
+                    <div>
+                        <label for="video-title" class="block text-sm font-medium text-gray-700">Video Title</label>
+                        <input type="text" id="video-title" name="video-title" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2">
+                    </div>
+                    <div>
+                        <label for="video-description" class="block text-sm font-medium text-gray-700">Description</label>
+                        <textarea id="video-description" name="video-description" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 p-2"></textarea>
+                    </div>
+                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 ease-in-out">
+                        Add Video
+                    </button>
+                </form>
+                <div id="status-message" class="mt-4 text-sm text-center font-medium"></div>
+            </div>
+        </section>
+
+
+        <!-- Contact Us Section -->
+        <section id="contact-us" class="bg-white p-6 sm:p-8 rounded-xl shadow-lg border-t-4 border-gray-400 max-w-lg mx-auto mt-12 mb-12 text-center">
+            <h3 class="text-2xl font-semibold mb-4 text-gray-700">Contact Us</h3>
+            <p class="text-gray-600 mb-4">Have questions about our training sessions or want to get in touch?</p>
+            <a href="mailto:boussinada@gmail.com" class="inline-block py-2 px-6 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition duration-150 ease-in-out">
+                Send us an email
+            </a>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+        <p class="text-sm">&copy; 2023 Compuskills. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, addDoc, doc, getDoc, setDoc, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase configuration and initialization
+        setLogLevel('Debug');
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // Get DOM elements
+        const videoContainer = document.getElementById('video-container');
+        const loadingSpinner = document.getElementById('loading');
+        const userIdDisplay = document.getElementById('user-id-display');
+        const codeInput = document.getElementById('code-input');
+        const explainButton = document.getElementById('explain-code-button');
+        const explanationOutput = document.getElementById('explanation-output');
+        const explanationText = document.getElementById('explanation-text');
+        const explanationStatus = document.getElementById('explanation-status');
+        const addTutorialSection = document.getElementById('add-tutorial-section');
+        const addVideoForm = document.getElementById('add-video-form');
+        const statusMessage = document.getElementById('status-message');
+
+        // Store user ID
+        let userId;
+
+        // Sign in anonymously if no auth token is provided
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                userId = user.uid;
+                userIdDisplay.textContent = `User ID: ${userId}`;
+                userIdDisplay.style.display = 'block';
+
+                // Check for admin access (based on custom auth token) and show/hide the tutorial form
+                if (typeof __initial_auth_token !== 'undefined') {
+                    addTutorialSection.classList.remove('hidden');
+                } else {
+                    addTutorialSection.classList.add('hidden');
+                }
+                
+                // Check and add initial videos if the collection is empty
+                await checkAndAddInitialVideos();
+
+                // Listen for videos in real-time
+                const publicVideosCollectionRef = collection(db, 'artifacts', appId, 'public/data', 'videos');
+                onSnapshot(publicVideosCollectionRef, (snapshot) => {
+                    videoContainer.innerHTML = '';
+                    if (snapshot.empty) {
+                        videoContainer.innerHTML = '<p class="text-center text-gray-500">No tutorials added yet.</p>';
+                    }
+                    snapshot.forEach((doc) => {
+                        const video = doc.data();
+                        const videoCard = createVideoCard(video);
+                        videoContainer.appendChild(videoCard);
+                    });
+                    loadingSpinner.style.display = 'none';
+                });
+
+            } else {
+                // Sign in if a custom token is available, otherwise anonymously
+                if (typeof __initial_auth_token !== 'undefined') {
+                    try {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } catch (error) {
+                        console.error("Error signing in with custom token: ", error);
+                        await signInAnonymously(auth);
+                    }
+                } else {
+                    await signInAnonymously(auth);
+                }
+            }
+        });
+
+        // Function to create a video card element
+        function createVideoCard(video) {
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105";
+
+            card.innerHTML = `
+                <div class="relative w-full aspect-video">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full"
+                        src="https://www.youtube.com/embed/${video.videoId}"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-lg sm:text-xl mb-2">${video.title}</h3>
+                    <p class="text-gray-600 text-sm">${video.description}</p>
+                </div>
+            `;
+            return card;
+        }
+
+        // Handle form submission to add a new video
+        addVideoForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            statusMessage.textContent = 'Adding video...';
+
+            const videoUrl = document.getElementById('video-url').value;
+            const videoTitle = document.getElementById('video-title').value;
+            const videoDescription = document.getElementById('video-description').value;
+            const videoId = extractVideoId(videoUrl);
+
+            if (!videoId) {
+                statusMessage.textContent = 'Invalid YouTube URL. Please enter a valid URL.';
+                statusMessage.className = 'mt-4 text-sm text-center font-medium text-red-500';
+                return;
+            }
+
+            try {
+                const videosCollectionRef = collection(db, 'artifacts', appId, 'public/data', 'videos');
+                await addDoc(videosCollectionRef, {
+                    videoId: videoId,
+                    title: videoTitle,
+                    description: videoDescription,
+                    timestamp: new Date()
+                });
+
+                statusMessage.textContent = 'Video added successfully!';
+                statusMessage.className = 'mt-4 text-sm text-center font-medium text-green-500';
+                addVideoForm.reset();
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                statusMessage.textContent = 'Failed to add video. Check the console for details.';
+                statusMessage.className = 'mt-4 text-sm text-center font-medium text-red-500';
+            }
+        });
+
+        // Helper function to extract YouTube video ID
+        function extractVideoId(url) {
+            const regex = /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&?]+)/;
+            const match = url.match(regex);
+            return match ? match[1] : null;
+        }
+
+        // Function to check if the collection is empty and add initial videos
+        async function checkAndAddInitialVideos() {
+            const videosCollectionRef = collection(db, 'artifacts', appId, 'public/data', 'videos');
+            const docRef = doc(videosCollectionRef, 'initial_check_doc');
+            const docSnap = await getDoc(docRef);
+
+            if (!docSnap.exists()) {
+                const initialVideos = [
+                    {
+                        videoId: "qIOGNYzRP-Y",
+                        title: "Getting Started with Arduino",
+                        description: "Learn the basics of Arduino and electronics to build your own projects."
+                    },
+                    {
+                        videoId: "Ov_p3sK14UA",
+                        title: "Getting Started with mBlock",
+                        description: "A fun and visual introduction to programming using the mBlock software."
+                    },
+                    {
+                        videoId: "C9V01cE-tQ8",
+                        title: "Python Loops for Beginners: For and While",
+                        description: "Learn about the different types of loops in Python and how to use them effectively."
+                    },
+                    {
+                        videoId: "9jGsTvhrhIc",
+                        title: "Python Functions and their uses",
+                        description: "Learn how to define and use functions in Python to write reusable code."
+                    }
+                ];
+
+                for (const video of initialVideos) {
+                    await addDoc(videosCollectionRef, {
+                        videoId: video.videoId,
+                        title: video.title,
+                        description: video.description,
+                        timestamp: new Date()
+                    });
+                }
+                // Mark the initial data as added
+                await setDoc(docRef, { added: true });
+            }
+        }
+
+        // --- Gemini API Integration for Code Explainer ---
+        explainButton.addEventListener('click', async () => {
+            const code = codeInput.value.trim();
+            if (code === "") {
+                explanationStatus.textContent = "Please enter some code to explain.";
+                explanationStatus.className = 'mt-4 text-sm text-center font-medium text-red-500';
+                explanationOutput.classList.add('hidden');
+                return;
+            }
+
+            explanationStatus.textContent = "Generating explanation...";
+            explanationStatus.className = 'mt-4 text-sm text-center font-medium text-purple-500';
+            explanationOutput.classList.add('hidden');
+
+            const apiKey = "";
+            const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=" + apiKey;
+
+            const systemPrompt = "You are a friendly and encouraging programming tutor. Provide a clear, step-by-step explanation of the provided code snippet. Keep the language simple and easy for a beginner to understand. Break down the code's purpose, its individual parts, and how they work together.";
+            const userQuery = `Explain the following code:\n\n\`\`\`\n${code}\n\`\`\``;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+            };
+
+            let retries = 0;
+            const maxRetries = 3;
+            let success = false;
+
+            while (retries < maxRetries && !success) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API response status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const explanation = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                    if (explanation) {
+                        explanationText.textContent = explanation;
+                        explanationOutput.classList.remove('hidden');
+                        explanationStatus.textContent = "Explanation generated!";
+                        explanationStatus.className = 'mt-4 text-sm text-center font-medium text-green-500';
+                        success = true;
+                    } else {
+                        throw new Error("API response was missing content.");
+                    }
+                } catch (error) {
+                    console.error("Error during API call:", error);
+                    retries++;
+                    if (retries < maxRetries) {
+                        await new Promise(res => setTimeout(res, Math.pow(2, retries) * 1000));
+                    }
+                }
+            }
+
+            if (!success) {
+                explanationStatus.textContent = "Failed to get an explanation after multiple retries. Please try again.";
+                explanationStatus.className = 'mt-4 text-sm text-center font-medium text-red-500';
+            }
+        });
+    </script>
+</body>
+</html>
